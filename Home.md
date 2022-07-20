@@ -16,6 +16,8 @@ See *./demo.py* for a full running example.
 | kb.nen.get_ids_by_name() | return entity types and IDs ever tagged to the name |
 | kb.nen.get_aliases_by_id() | return aliases sharing the same entity type and ID |
 
+### kb.nen.get_names_by_query()
+
 ```python
 query = "V600E"
 name_similarity_list = kb.nen.get_names_by_query(
@@ -39,6 +41,8 @@ for name, similarity in name_similarity_list:
 2022/07/20 - INFO - __main__ - 600E: 88.9%
 ```
 
+### kb.nen.get_ids_by_name()
+
 ```python
 name = "V600E"
 type_id_frequency_list = kb.nen.get_ids_by_name(name)
@@ -54,6 +58,8 @@ for _type, _id, frequency in type_id_frequency_list:
 2022/07/20 - INFO - __main__ - V600E is tagged by (type: ProteinMutation, ID: CA#:123643) 11,617 times in literature
 2022/07/20 - INFO - __main__ - V600E is tagged by (type: ProteinMutation, ID: VariantGroup:0) 11,460 times in literature
 ```
+
+### kb.nen.get_aliases_by_id()
 
 ```python
 _type, _id = "ProteinMutation", "HGVS:p.V600E"
@@ -71,3 +77,21 @@ for alias, frequency in alias_frequency_list:
 2022/07/20 - INFO - __main__ - (type: ProteinMutation, ID: HGVS:p.V600E) is tagged to Val600Glu 29 times in literature
 2022/07/20 - INFO - __main__ - (type: ProteinMutation, ID: HGVS:p.V600E) is tagged to BRafV600E 20 times in literature
 ```
+
+## REL
+
+| Keyword | Explanation |
+| :-: | :-- |
+| annotation | One of the four: <br /> ["odds_ratio", [OR, CI, p-value]] <br /> ["rbert_cre", [relation, confidence]] <br /> ["spacy_ore", [subject, predicate, object]] <br /> ["openie_ore", [subject, predicate, object]] |
+| evidence | (head, tail, annotation, PMID, sentence) |
+
+| API | Explanation |
+| :-- | :-- |
+| kb.nen.get_names_by_query() | search for names similar to query |
+| kb.nen.get_ids_by_name() | return entity types and IDs ever tagged to the name |
+| kb.nen.get_aliases_by_id() | return aliases sharing the same entity type and ID |
+
+### kb.get_evidence_ids_by_pmid()
+### kb.get_evidence_ids_by_entity()
+### kb.get_evidence_ids_by_pair()
+### kb.get_evidence_by_id()
