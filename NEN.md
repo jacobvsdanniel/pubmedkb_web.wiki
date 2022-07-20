@@ -1,5 +1,3 @@
-# NEN
-
 | Keyword | Explanation |
 | :-: | :-- |
 | query | a text string entered by user |
@@ -12,7 +10,7 @@
 | kb.nen.get_ids_by_name() | return entity types and IDs ever tagged to the input name |
 | kb.nen.get_aliases_by_id() | return aliases sharing the same input entity type and ID |
 
-## kb.nen.get_names_by_query()
+### kb.nen.get_names_by_query()
 
 ```python
 query = "V600E"
@@ -37,7 +35,7 @@ for name, similarity in name_similarity_list:
 2022/07/20 - INFO - __main__ - 600E: 88.9%
 ```
 
-## kb.nen.get_ids_by_name()
+### kb.nen.get_ids_by_name()
 
 ```python
 name = "V600E"
@@ -55,7 +53,7 @@ for _type, _id, frequency in type_id_frequency_list:
 2022/07/20 - INFO - __main__ - V600E is tagged by (type: ProteinMutation, ID: VariantGroup:0) 11,460 times in literature
 ```
 
-## kb.nen.get_aliases_by_id()
+### kb.nen.get_aliases_by_id()
 
 ```python
 _type, _id = "ProteinMutation", "HGVS:p.V600E"
