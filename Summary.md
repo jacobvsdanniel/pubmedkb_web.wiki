@@ -1,8 +1,8 @@
-## get_summary() 
+### get_summary()
+
 ```python
 get_summary(kb,evidence_id_list,target=("type_name",("Disease", "MESH:D012871", "skin lesions"),"23644288"), query_filter="AP")
 ```
-
 
 - **takes in** the following parameters:
 
